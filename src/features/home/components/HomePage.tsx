@@ -18,7 +18,9 @@ const intro = [
     price: 2999,
     priceWithSale: 2249,
     image:
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1903340/header.jpg",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1903340/library_hero.jpg",
+    thumbnail:
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1903340/capsule_616x353.jpg",
   },
   {
     id: 2,
@@ -32,7 +34,9 @@ const intro = [
     price: 3599,
     priceWithSale: 2519,
     image:
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/library_hero.jpg",
+    thumbnail:
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/capsule_616x353.jpg",
   },
   {
     id: 3,
@@ -46,7 +50,9 @@ const intro = [
     price: 1999,
     priceWithSale: 1599,
     image:
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/header.jpg",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/library_hero.jpg",
+    thumbnail:
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/capsule_616x353.jpg",
   },
   {
     id: 4,
@@ -60,7 +66,9 @@ const intro = [
     price: 2499,
     priceWithSale: 1249,
     image:
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/header.jpg",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/library_hero.jpg",
+    thumbnail:
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/capsule_616x353.jpg",
   },
   {
     id: 5,
@@ -74,7 +82,9 @@ const intro = [
     price: 3599,
     priceWithSale: 2879,
     image:
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/header.jpg",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/library_hero.jpg",
+    thumbnail:
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/capsule_616x353.jpg",
   },
 ];
 
@@ -222,8 +232,9 @@ export function HomePage() {
                   src={current.image}
                   alt={current.name}
                   fill
+                  quality={90}
                   className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  sizes="(max-width: 1024px) 100vw, 800px"
                   priority
                   onError={() =>
                     setFailedImages((prev) => ({ ...prev, [current.id]: true }))
@@ -254,9 +265,10 @@ export function HomePage() {
                   ) : (
                     <Image
                       fill
-                      sizes="56px"
+                      quality={90}
+                      sizes="112px"
                       alt={item.name}
-                      src={item.image}
+                      src={item.thumbnail}
                       className="object-cover"
                       onError={() =>
                         setFailedImages((prev) => ({
