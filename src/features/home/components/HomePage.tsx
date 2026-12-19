@@ -1,6 +1,6 @@
 "use client";
 
-import { Heart, Star } from "lucide-react";
+import { ArrowRight, Heart, Star } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 import { GameCover } from "@/shared/ui/GameCover";
@@ -75,6 +75,49 @@ const intro = [
     priceWithSale: 2879,
     image:
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/header.jpg",
+  },
+];
+
+const bestDiscounts = [
+  {
+    id: 101,
+    name: "The Witcher 3: Wild Hunt",
+    until: "до 20 дек.",
+    price: 1199,
+    priceWithSale: 239,
+    discount: 80,
+    image:
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/header.jpg",
+  },
+  {
+    id: 102,
+    name: "Disco Elysium",
+    until: "до 23 дек.",
+    price: 1199,
+    priceWithSale: 299,
+    discount: 75,
+    image:
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/632470/header.jpg",
+  },
+  {
+    id: 103,
+    name: "Celeste",
+    until: "до 24 дек.",
+    price: 549,
+    priceWithSale: 139,
+    discount: 75,
+    image:
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/504230/header.jpg",
+  },
+  {
+    id: 104,
+    name: "Slay the Spire",
+    until: "до 21 дек.",
+    price: 499,
+    priceWithSale: 149,
+    discount: 70,
+    image:
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/646570/header.jpg",
   },
 ];
 
@@ -239,6 +282,69 @@ export function HomePage() {
               </button>
             );
           })}
+        </div>
+      </div>
+      <div className="mt-8">
+        <div className="flex items-end justify-between">
+          <div>
+            <h3 className="font-bold text-[28px] text-foreground">
+              Лучшие скидки сейчас
+            </h3>
+            <p className="text-muted-foreground text-sm">
+              Сравниваем Steam, Epic и GOG каждый час
+            </p>
+          </div>
+          <button
+            type="button"
+            className="flex items-center gap-1 text-primary font-semibold text-sm cursor-pointer hover:opacity-80 transition-opacity"
+          >
+            Все <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+
+        <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {bestDiscounts.map((game) => (
+            <div key={game.id} className="group cursor-pointer">
+              <div className="relative aspect-[16/9] w-full rounded-[14px] overflow-hidden bg-panel">
+                {failedImages[game.id] ? (
+                  <GameCover title={game.name} />
+                ) : (
+                  <Image
+                    src={game.image}
+                    alt={game.name}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    onError={() =>
+                      setFailedImages((prev) => ({
+                        ...prev,
+                        [game.id]: true,
+                      }))
+                    }
+                  />
+                )}
+                <span className="absolute top-3 left-3 bg-background/90 text-foreground text-xs font-medium px-2.5 py-1 rounded-full leading-none">
+                  {game.until}
+                </span>
+              </div>
+
+              <div className="mt-3 flex items-center gap-2">
+                <span className="text-[15px] font-bold text-price leading-none">
+                  {game.priceWithSale.toLocaleString("ru-RU")} ₽
+                </span>
+                <span className="bg-success text-primary-foreground text-[11px] font-bold px-2 py-0.5 rounded-full leading-none">
+                  -{game.discount}%
+                </span>
+                <span className="text-xs text-muted-foreground line-through leading-none">
+                  {game.price.toLocaleString("ru-RU")} ₽
+                </span>
+              </div>
+
+              <div className="mt-1.5 text-[15px] font-semibold text-foreground truncate">
+                {game.name}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </div>
