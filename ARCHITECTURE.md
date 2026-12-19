@@ -26,7 +26,7 @@ src/
 ├── features/                 # Доменные (бизнес) фичи
 │   └── home/                 # Например: home, games, discounts, news, tier-lists, profile
 │       └── components/
-│           └── HomePage.tsx
+│           └── HomeHero.tsx
 │
 └── shared/                   # Переиспользуемый код без привязки к бизнес-домену
     ├── api/                  # Базовый HTTP/fetch-клиент и общие хелперы запросов
