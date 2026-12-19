@@ -1,13 +1,75 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #070B1F  ;
-  
+  --background: #eef3ff;
+  --surface: #ffffff;
+  --surface-hover: #f6f9ff;
+  --panel: #eef3ff;
+  --border: #dce5fa;
+  --foreground: #0b1533;
+  --muted-foreground: #5b6785;
+  --primary: #2f5bff;
+  --primary-foreground: #ffffff;
+  --primary-soft: #e3ebff;
+  --primary-soft-2: #d4e0ff;
+  --primary-soft-3: #bfd0ff;
+  --success: #0b8f52;
+  --price: #0b1533;
+  --rating: #f5a524;
+  --danger: #e5484d;
+  --warning: #f5a524;
+  --online-dot: #12b76a;
 }
 
+.dark {
+  --background: #070b1f;
+  --surface: #0f1733;
+  --surface-hover: #141e40;
+  --panel: #18224a;
+  --border: #24305c;
+  --foreground: #eef2ff;
+  --muted-foreground: #8c9ac2;
+  --primary: #5b85ff;
+  --primary-foreground: #ffffff;
+  --primary-soft: #1a2a66;
+  --primary-soft-2: #1e2f70;
+  --primary-soft-3: #2a3f8f;
+  --success: #1e9e57;
+  --price: #eef2ff;
+  --rating: #f5a524;
+  --danger: #f0565b;
+  --warning: #f5a524;
+  --online-dot: #2ecc71;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-panel: var(--panel);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-soft-2: var(--primary-soft-2);
+  --color-primary-soft-3: var(--primary-soft-3);
+  --color-success: var(--success);
+  --color-price: var(--price);
+  --color-rating: var(--rating);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+  --color-online-dot: var(--online-dot);
+
+  --font-sans: var(--font-onest), system-ui, sans-serif;
+  --font-display: var(--font-unbounded), system-ui, sans-serif;
+}
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-inter), system-ui, sans-serif;
+  font-family: var(--font-sans);
 }

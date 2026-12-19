@@ -1,4 +1,4 @@
-import { Header } from "@/components/Header";
+import { Header } from "@/widgets/header/Header";
 
 export default function RootGroupLayout({
   children,
@@ -8,12 +8,8 @@ export default function RootGroupLayout({
   return (
     <div>
       <Header />
-
-      <div className="max-w-[1440px] mx-auto w-full h-px bg-[#24305C]" />
-
       <main>{children}</main>
-
-      <footer></footer>
+      <footer />
     </div>
   );
 }
