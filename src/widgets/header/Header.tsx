@@ -29,12 +29,12 @@ export function Header() {
   return (
     <header className="w-full h-[78px] bg-background border-b border-border">
       <div className="max-w-[1440px] mx-auto w-full h-full px-4 sm:px-6 flex items-center justify-between gap-6">
-        <Link href="/" className="flex items-center gap-3 shrink-0">
+        <Link href="/" className="inline-flex items-center gap-3">
           <span
             aria-hidden="true"
             className="w-[13px] h-[13px] rotate-45 rounded-[3px] bg-primary shrink-0"
           />
-          <span className="font-display text-xl text-foreground font-bold tracking-[-0.035em] leading-none">
+          <span className="font-display text-lg text-foreground font-bold tracking-[-0.035em] leading-none">
             gamenexus
           </span>
         </Link>

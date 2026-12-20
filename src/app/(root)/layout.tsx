@@ -1,3 +1,4 @@
+import { Footer } from "@/widgets/footer/Footer";
 import { Header } from "@/widgets/header/Header";
 
 export default function RootGroupLayout({
@@ -9,7 +10,7 @@ export default function RootGroupLayout({
     <div>
       <Header />
       <main>{children}</main>
-      <footer />
+      <Footer />
     </div>
   );
 }
