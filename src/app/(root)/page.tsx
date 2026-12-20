@@ -2,6 +2,7 @@ import { BestDiscountsSection } from "@/features/discounts/components/BestDiscou
 import { HomeHero } from "@/features/home/components/HomeHero";
 import { TopMarketDealsSection } from "@/features/market/components/TopMarketDealsSection";
 import { LastNewsSection } from "@/features/news/components/LastNewsSection";
+import { FindTeammatesSection } from "@/features/teammates/components/FindTeammatesSection";
 import { TrandsAndPopularSection } from "@/features/trands/TrandsAndPopularSection";
 
 export default function Home() {
@@ -12,6 +13,7 @@ export default function Home() {
 
       <TopMarketDealsSection />
       <TrandsAndPopularSection />
+      <FindTeammatesSection />
       <LastNewsSection />
     </div>
   );
