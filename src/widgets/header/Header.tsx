@@ -1,5 +1,6 @@
 "use client";
 
+import { ThemeToggle } from "@/features/theme/components/ToggleTheme";
 import { Bell, Moon, Search, Sun } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -86,20 +87,7 @@ export function Header() {
         </div>
 
         <div className="flex items-center gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={
-              isDark ? "Включить светлую тему" : "Включить тёмную тему"
-            }
-            className="bg-surface hover:bg-surface-hover transition-colors p-2.5 border border-border rounded-[10px] cursor-pointer"
-          >
-            {isDark ? (
-              <Sun className="w-4 h-4 text-foreground" />
-            ) : (
-              <Moon className="w-4 h-4 text-foreground" />
-            )}
-          </button>
+          <ThemeToggle />
 
           <button
             type="button"

@@ -1,0 +1,7 @@
+# Dev-образ фронта: исходники монтируются томом, node_modules живут внутри контейнера
+FROM node:24-slim
+WORKDIR /app
+ENV NEXT_TELEMETRY_DISABLED=1
+EXPOSE 3000
+# npm install на старте — быстро, если зависимости не менялись, и подтягивает новые после git pull
+CMD ["sh", "-c", "npm install --no-audit --no-fund && npm run dev -- --hostname 0.0.0.0 --port 3000"]
