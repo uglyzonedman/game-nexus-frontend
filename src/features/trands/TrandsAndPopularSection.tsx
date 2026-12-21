@@ -44,7 +44,6 @@ export const TrandsAndPopularSection = () => {
           Все <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
-
       <div className="mt-4 flex flex-wrap gap-2">
         {genres.map((genre) => (
           <button

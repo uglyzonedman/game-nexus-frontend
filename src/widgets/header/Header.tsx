@@ -1,7 +1,7 @@
 "use client";
 
 import { ThemeToggle } from "@/features/theme/components/ToggleTheme";
-import { Bell, Moon, Search, Sun } from "lucide-react";
+import { Bell, LogIn, Moon, Search, Sun } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -15,17 +15,8 @@ const links = [
 
 export function Header() {
   const pathname = usePathname();
-  const [isDark, setIsDark] = useState(true);
 
-  useEffect(() => {
-    setIsDark(document.documentElement.classList.contains("dark"));
-  }, []);
-
-  const toggleTheme = () => {
-    const nextDark = !document.documentElement.classList.contains("dark");
-    document.documentElement.classList.toggle("dark", nextDark);
-    setIsDark(nextDark);
-  };
+  const user = null;
 
   return (
     <header className="w-full h-[78px] bg-background border-b border-border">
@@ -89,26 +80,41 @@ export function Header() {
         <div className="flex items-center gap-3 shrink-0">
           <ThemeToggle />
 
-          <button
-            type="button"
-            aria-label="Уведомления"
-            className="bg-surface hover:bg-surface-hover transition-colors p-2.5 border border-border rounded-[10px] cursor-pointer"
-          >
-            <Bell className="w-4 h-4 text-foreground" />
-          </button>
-
-          <div className="flex items-center gap-3 pl-1">
-            <div className="bg-foreground text-background w-10 h-10 rounded-[10px] flex items-center justify-center shrink-0">
-              <span className="font-display text-base font-bold leading-none">
-                N
-              </span>
-            </div>
-            <div className="flex flex-col leading-tight">
-              <span className="text-foreground text-sm font-semibold">
-                void
-              </span>
-              <span className="text-xs text-muted-foreground">42 уровень</span>
-            </div>
+          <div>
+            {user != null ? (
+              <>
+                <button
+                  type="button"
+                  aria-label="Уведомления"
+                  className="bg-surface hover:bg-surface-hover transition-colors p-2.5 border border-border rounded-[10px] cursor-pointer"
+                >
+                  <Bell className="w-4 h-4 text-foreground" />
+                </button>
+                <div className="flex items-center gap-3 pl-1">
+                  <div className="bg-foreground text-background w-10 h-10 rounded-[10px] flex items-center justify-center shrink-0">
+                    <span className="font-display text-base font-bold leading-none">
+                      N
+                    </span>
+                  </div>
+                  <div className="flex flex-col leading-tight">
+                    <span className="text-foreground text-sm font-semibold">
+                      void
+                    </span>
+                    <span className="text-xs text-muted-foreground">
+                      42 уровень
+                    </span>
+                  </div>
+                </div>
+              </>
+            ) : (
+              <Link
+                href="/login"
+                className="bg-foreground text-background hover:opacity-90 transition-opacity h-[38px] px-4 rounded-[10px] inline-flex items-center justify-center gap-2 text-sm font-medium leading-none whitespace-nowrap cursor-pointer"
+              >
+                <LogIn className="w-4 h-4 shrink-0" />
+                <span>Войти</span>
+              </Link>
+            )}
           </div>
         </div>
       </div>
