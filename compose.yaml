@@ -8,6 +8,8 @@ services:
     environment:
       # false — запустить по HTTP
       HTTPS: "true"
+      # Hot reload: изменения файлов с Windows не доходят до контейнера, поэтому опрашиваем их
+      WATCH_POLL_INTERVAL_MS: "1000"
     volumes:
       - .:/app
       # node_modules и кэш сборки остаются внутри контейнера, не смешиваются с хостом
