@@ -14,6 +14,10 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
+  // В Docker на Windows события изменения файлов не доходят до контейнера — опрашиваем файлы
+  ...(process.env.WATCH_POLL_INTERVAL_MS && {
+    watchOptions: { pollIntervalMs: Number(process.env.WATCH_POLL_INTERVAL_MS) },
+  }),
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
