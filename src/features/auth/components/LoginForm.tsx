@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
+import { http } from "@/shared/api/http";
 import { Input } from "@/shared/ui/Input";
 
 function SteamIcon({ className }: { className?: string }) {
@@ -41,7 +43,19 @@ function DiscordIcon({ className }: { className?: string }) {
   );
 }
 
-export function LoginForm() {
+export const LoginForm = () => {
+  const [email, setEmail] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    try {
+      await http.post("/api/auth/login", { email });
+      console.log("Форма успешно отправлена");
+    } catch (error) {
+      console.error("Ошибка при отправке формы:", error);
+    }
+  };
+
   return (
     <div className="w-full max-w-[400px]">
       <div className="mb-7">
@@ -76,7 +90,7 @@ export function LoginForm() {
 
       <form
         onSubmit={(e) => {
-          e.preventDefault();
+          handleSubmit(e);
         }}
         className="space-y-5"
       >
@@ -86,6 +100,7 @@ export function LoginForm() {
           type="email"
           autoComplete="email"
           placeholder="you@example.com"
+          onChange={(e) => setEmail(e.target.value)}
         />
 
         <button
@@ -97,4 +112,4 @@ export function LoginForm() {
       </form>
     </div>
   );
-}
+};
