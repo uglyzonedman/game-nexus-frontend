@@ -1,5 +1,5 @@
-import { AuthShowcase } from "@/features/auth/components/AuthShowcase";
-import { LoginForm } from "@/features/auth/components/LoginForm";
+import { AuthShowcase } from '@/features/auth/components/AuthShowcase';
+import { LoginForm } from '@/features/auth/components/LoginForm';
 
 export default function LoginPage() {
   return (

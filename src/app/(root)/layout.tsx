@@ -1,11 +1,7 @@
-import { Footer } from "@/widgets/footer/Footer";
-import { Header } from "@/widgets/header/Header";
+import { Footer } from '@/widgets/footer/Footer';
+import { Header } from '@/widgets/header/Header';
 
-export default function RootGroupLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootGroupLayout({ children }: { children: React.ReactNode }) {
   return (
     <div>
       <Header />

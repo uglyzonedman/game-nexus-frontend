@@ -1,28 +1,28 @@
-"use client";
+'use client';
 
-import { ArrowRight } from "lucide-react";
-import Link from "next/link";
-import { useState } from "react";
-import { TrandGameCard } from "@/features/trands/components/TrandGameCard";
-import { mockTrandGames } from "@/features/trands/model/mockGames";
-import type { GenreKey } from "@/features/trands/model/types";
+import { ArrowRight } from 'lucide-react';
+import Link from 'next/link';
+import { useState } from 'react';
+import { TrandGameCard } from '@/features/trands/components/TrandGameCard';
+import { mockTrandGames } from '@/features/trands/model/mockGames';
+import type { GenreKey } from '@/features/trands/model/types';
 
-const genres: { key: "all" | GenreKey; value: string }[] = [
-  { key: "all", value: "Все" },
-  { key: "rpg", value: "RPG" },
-  { key: "action", value: "Экшен" },
-  { key: "adventure", value: "Приключения" },
-  { key: "shooter", value: "Шутер" },
-  { key: "strategy", value: "Стратегия" },
-  { key: "simulation", value: "Симулятор" },
-  { key: "sports", value: "Спорт" },
+const genres: { key: 'all' | GenreKey; value: string }[] = [
+  { key: 'all', value: 'Все' },
+  { key: 'rpg', value: 'RPG' },
+  { key: 'action', value: 'Экшен' },
+  { key: 'adventure', value: 'Приключения' },
+  { key: 'shooter', value: 'Шутер' },
+  { key: 'strategy', value: 'Стратегия' },
+  { key: 'simulation', value: 'Симулятор' },
+  { key: 'sports', value: 'Спорт' },
 ];
 
 export const TrandsAndPopularSection = () => {
-  const [currentGenre, setCurrentGenre] = useState<"all" | GenreKey>("all");
+  const [currentGenre, setCurrentGenre] = useState<'all' | GenreKey>('all');
 
   const filteredGames =
-    currentGenre === "all"
+    currentGenre === 'all'
       ? mockTrandGames
       : mockTrandGames.filter((game) => game.genreKeys.includes(currentGenre));
 
@@ -30,9 +30,7 @@ export const TrandsAndPopularSection = () => {
     <section className="mt-8">
       <div className="flex items-end justify-between">
         <div>
-          <h2 className="font-bold text-[28px] text-foreground">
-            Тренды и популярное
-          </h2>
+          <h2 className="font-bold text-[28px] text-foreground">Тренды и популярное</h2>
           <p className="text-muted-foreground text-sm">
             По онлайну и активности сообщества за неделю
           </p>
@@ -52,8 +50,8 @@ export const TrandsAndPopularSection = () => {
             onClick={() => setCurrentGenre(genre.key)}
             className={`py-2 px-4 rounded-full text-sm font-semibold transition-colors cursor-pointer ${
               currentGenre === genre.key
-                ? "text-primary-foreground bg-primary"
-                : "text-foreground bg-surface hover:bg-surface-hover border border-border"
+                ? 'text-primary-foreground bg-primary'
+                : 'text-foreground bg-surface hover:bg-surface-hover border border-border'
             }`}
           >
             {genre.value}

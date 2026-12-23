@@ -1,5 +1,5 @@
-import Link from "next/link";
-import type { OnlineFriend } from "@/features/teammates/model/types";
+import Link from 'next/link';
+import type { OnlineFriend } from '@/features/teammates/model/types';
 
 interface OnlineFriendsCardProps {
   friends: OnlineFriend[];
@@ -9,9 +9,7 @@ export function OnlineFriendsCard({ friends }: OnlineFriendsCardProps) {
   return (
     <aside className="bg-surface border border-border rounded-[16px] p-4 flex flex-col min-w-0">
       <div className="flex items-center justify-between gap-2">
-        <h3 className="text-sm font-semibold text-foreground">
-          Друзья онлайн · {friends.length}
-        </h3>
+        <h3 className="text-sm font-semibold text-foreground">Друзья онлайн · {friends.length}</h3>
         <Link
           href="/friends"
           className="text-xs font-semibold text-primary hover:opacity-80 transition-opacity shrink-0"
@@ -22,10 +20,7 @@ export function OnlineFriendsCard({ friends }: OnlineFriendsCardProps) {
 
       <ul className="mt-3 flex flex-col gap-2.5 flex-1">
         {friends.map((friend) => (
-          <li
-            key={friend.id}
-            className="flex items-center justify-between gap-2.5 min-w-0"
-          >
+          <li key={friend.id} className="flex items-center justify-between gap-2.5 min-w-0">
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="relative shrink-0">
                 <div
@@ -40,9 +35,7 @@ export function OnlineFriendsCard({ friends }: OnlineFriendsCardProps) {
                 <div className="text-xs font-semibold text-foreground truncate">
                   {friend.username}
                 </div>
-                <div className="text-[11px] text-muted-foreground truncate">
-                  {friend.activity}
-                </div>
+                <div className="text-[11px] text-muted-foreground truncate">{friend.activity}</div>
               </div>
             </div>
 

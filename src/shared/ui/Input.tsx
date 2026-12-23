@@ -1,17 +1,14 @@
-import type { InputHTMLAttributes } from "react";
+import type { InputHTMLAttributes } from 'react';
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label?: string;
 }
 
-export function Input({ label, id, className = "", ...props }: InputProps) {
+export function Input({ label, id, className = '', ...props }: InputProps) {
   return (
     <div>
       {label && (
-        <label
-          htmlFor={id}
-          className="mb-2 block text-sm font-semibold text-foreground"
-        >
+        <label htmlFor={id} className="mb-2 block text-sm font-semibold text-foreground">
           {label}
         </label>
       )}

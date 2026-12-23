@@ -1,28 +1,28 @@
-import type { Metadata } from "next";
-import { Onest, Unbounded } from "next/font/google";
-import "./globals.css";
-import { ThemeProviderClient } from "@/shared/providers/theme-provider-client";
+import type { Metadata } from 'next';
+import { Onest, Unbounded } from 'next/font/google';
+import './globals.css';
+import { ThemeProviderClient } from '@/shared/providers/theme-provider-client';
 
 const onest = Onest({
-  variable: "--font-onest",
-  subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
+  variable: '--font-onest',
+  subsets: ['latin', 'cyrillic'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
 });
 
 const unbounded = Unbounded({
-  variable: "--font-unbounded",
-  subsets: ["latin", "cyrillic"],
-  weight: ["600", "700"],
-  display: "swap",
+  variable: '--font-unbounded',
+  subsets: ['latin', 'cyrillic'],
+  weight: ['600', '700'],
+  display: 'swap',
 });
 
 export const metadata: Metadata = {
-  title: "gamenexus",
-  description: "Игровой каталог, скидки, новости и тир-листы",
+  title: 'gamenexus',
+  description: 'Игровой каталог, скидки, новости и тир-листы',
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html
       lang="ru"

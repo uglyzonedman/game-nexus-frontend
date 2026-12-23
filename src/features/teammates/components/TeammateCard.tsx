@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
-import { MessageSquare } from "lucide-react";
-import Image from "next/image";
-import { useState } from "react";
-import type { TeammatePost } from "@/features/teammates/model/types";
-import { GameCover } from "@/shared/ui/GameCover";
+import { MessageSquare } from 'lucide-react';
+import Image from 'next/image';
+import { useState } from 'react';
+import type { TeammatePost } from '@/features/teammates/model/types';
+import { GameCover } from '@/shared/ui/GameCover';
 
 interface TeammateCardProps {
   teammate: TeammatePost;
@@ -30,9 +30,7 @@ export function TeammateCard({ teammate }: TeammateCardProps) {
             <div className="text-sm font-semibold text-foreground truncate">
               {teammate.username}
             </div>
-            <div className="text-xs text-online-dot truncate mt-0.5">
-              {teammate.status}
-            </div>
+            <div className="text-xs text-online-dot truncate mt-0.5">{teammate.status}</div>
           </div>
         </div>
 
@@ -53,12 +51,8 @@ export function TeammateCard({ teammate }: TeammateCardProps) {
       </div>
 
       <div className="mt-4 bg-panel rounded-[10px] px-3 py-2 flex items-center justify-between gap-2 text-xs">
-        <span className="font-semibold text-foreground truncate">
-          {teammate.game}
-        </span>
-        <span className="font-semibold text-primary shrink-0">
-          {teammate.rank}
-        </span>
+        <span className="font-semibold text-foreground truncate">{teammate.game}</span>
+        <span className="font-semibold text-primary shrink-0">{teammate.rank}</span>
       </div>
 
       <p className="mt-3 text-sm text-muted-foreground leading-relaxed line-clamp-3">

@@ -7,10 +7,10 @@ import {
   IdCard,
   type LucideIcon,
   TrendingUp,
-} from "lucide-react";
-import Link from "next/link";
-import { mockMarketCategories } from "@/features/market/model/mockCategories";
-import type { MarketCategoryIcon } from "@/features/market/model/types";
+} from 'lucide-react';
+import Link from 'next/link';
+import { mockMarketCategories } from '@/features/market/model/mockCategories';
+import type { MarketCategoryIcon } from '@/features/market/model/types';
 
 const categoryIcons: Record<MarketCategoryIcon, LucideIcon> = {
   boosting: TrendingUp,
@@ -26,9 +26,7 @@ export const TopMarketDealsSection = () => {
     <section className="mt-8">
       <div className="flex items-end justify-between">
         <div>
-          <h2 className="font-bold text-[28px] text-foreground">
-            Маркет игроков
-          </h2>
+          <h2 className="font-bold text-[28px] text-foreground">Маркет игроков</h2>
           <p className="text-muted-foreground text-sm">
             Бустинг, предметы, валюта и коучинг — оплата через безопасную сделку
           </p>
@@ -61,7 +59,7 @@ export const TopMarketDealsSection = () => {
                   {category.title}
                 </div>
                 <div className="text-xs text-muted-foreground truncate">
-                  {category.offersCount.toLocaleString("ru-RU")} предложений
+                  {category.offersCount.toLocaleString('ru-RU')} предложений
                 </div>
               </div>
             </Link>

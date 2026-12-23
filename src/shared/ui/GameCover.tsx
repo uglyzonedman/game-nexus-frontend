@@ -1,11 +1,11 @@
-import { getGameCoverPalette } from "@/shared/lib/game-covers";
+import { getGameCoverPalette } from '@/shared/lib/game-covers';
 
 interface GameCoverProps {
   title: string;
   className?: string;
 }
 
-export function GameCover({ title, className = "" }: GameCoverProps) {
+export function GameCover({ title, className = '' }: GameCoverProps) {
   const palette = getGameCoverPalette(title);
 
   return (

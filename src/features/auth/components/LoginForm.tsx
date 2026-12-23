@@ -1,9 +1,17 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { useState } from "react";
-import { http } from "@/shared/api/http";
-import { Input } from "@/shared/ui/Input";
+import { useState, useTransition } from 'react';
+import { ApiError, http } from '@/shared/api/http';
+import { Input } from '@/shared/ui/Input';
+import { useRouter } from 'next/navigation';
+
+function getErrorMessage(error: unknown): string {
+  if (!(error instanceof ApiError)) return 'Что-то пошло не так';
+  if (error.status === 429) {
+    return 'Код уже отправлен. Проверьте почту или попробуйте снова через минуту';
+  }
+  return error.message;
+}
 
 function SteamIcon({ className }: { className?: string }) {
   return (
@@ -44,16 +52,22 @@ function DiscordIcon({ className }: { className?: string }) {
 }
 
 export const LoginForm = () => {
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState('');
+  const [isPending, startTransition] = useTransition();
+  const [error, setError] = useState<string | null>(null);
+  const { push } = useRouter();
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    try {
-      await http.post("/api/auth/login", { email });
-      console.log("Форма успешно отправлена");
-    } catch (error) {
-      console.error("Ошибка при отправке формы:", error);
-    }
+    setError(null);
+    startTransition(async () => {
+      try {
+        await http.post('/api/auth/login', { email });
+        push('/otp?email=' + encodeURIComponent(email));
+      } catch (error) {
+        setError(getErrorMessage(error));
+      }
+    });
   };
 
   return (
@@ -88,12 +102,7 @@ export const LoginForm = () => {
         <span className="h-px flex-1 bg-border" />
       </div>
 
-      <form
-        onSubmit={(e) => {
-          handleSubmit(e);
-        }}
-        className="space-y-5"
-      >
+      <form onSubmit={handleSubmit} className="space-y-5">
         <Input
           id="login-email"
           label="Электронная почта"
@@ -105,10 +114,26 @@ export const LoginForm = () => {
 
         <button
           type="submit"
-          className="inline-flex h-12 w-full items-center justify-center rounded-[12px] bg-primary text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 cursor-pointer"
+          disabled={isPending}
+          aria-busy={isPending}
+          className="relative inline-flex h-12 w-full items-center justify-center rounded-[12px] bg-primary text-sm font-semibold text-primary-foreground transition-opacity enabled:cursor-pointer enabled:hover:opacity-90 disabled:cursor-default"
         >
-          Войти
+          {/* delay-150: на быстрых ответах спиннер не успевает мигнуть */}
+          <span className={`transition-opacity ${isPending ? 'opacity-0 delay-150' : ''}`}>
+            Войти
+          </span>
+          <span
+            aria-hidden="true"
+            className={`absolute inset-0 flex items-center justify-center transition-opacity ${isPending ? 'opacity-100 delay-150' : 'opacity-0'}`}
+          >
+            <span className="size-5 animate-spin rounded-full border-2 border-current/30 border-t-current" />
+          </span>
         </button>
+        {error && (
+          <p role="alert" className="text-sm text-red-500">
+            {error}
+          </p>
+        )}
       </form>
     </div>
   );

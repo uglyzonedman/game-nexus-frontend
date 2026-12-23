@@ -1,10 +1,10 @@
 export type MarketCategoryIcon =
-  | "boosting"
-  | "items"
-  | "currency"
-  | "accounts"
-  | "coaching"
-  | "carry";
+  | 'boosting'
+  | 'items'
+  | 'currency'
+  | 'accounts'
+  | 'coaching'
+  | 'carry';
 
 export interface MarketCategory {
   id: number;

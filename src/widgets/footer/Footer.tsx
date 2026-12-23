@@ -1,29 +1,29 @@
-import Link from "next/link";
+import Link from 'next/link';
 
 const footerSections = [
   {
-    title: "Навигация",
+    title: 'Навигация',
     links: [
-      { label: "Каталог", href: "/" },
-      { label: "Новости", href: "/news" },
-      { label: "Тир-листы", href: "/tier-lists" },
-      { label: "Профиль", href: "/profile" },
+      { label: 'Каталог', href: '/' },
+      { label: 'Новости', href: '/news' },
+      { label: 'Тир-листы', href: '/tier-lists' },
+      { label: 'Профиль', href: '/profile' },
     ],
   },
   {
-    title: "Сообщество",
+    title: 'Сообщество',
     links: [
-      { label: "Тир-листы", href: "/tier-lists" },
-      { label: "Отзывы", href: "/reviews" },
-      { label: "Обзоры", href: "/articles" },
+      { label: 'Тир-листы', href: '/tier-lists' },
+      { label: 'Отзывы', href: '/reviews' },
+      { label: 'Обзоры', href: '/articles' },
     ],
   },
   {
-    title: "Сервис",
+    title: 'Сервис',
     links: [
-      { label: "Вход", href: "/login" },
-      { label: "API для разработчиков", href: "/developers" },
-      { label: "Конфиденциальность", href: "/privacy" },
+      { label: 'Вход', href: '/login' },
+      { label: 'API для разработчиков', href: '/developers' },
+      { label: 'Конфиденциальность', href: '/privacy' },
     ],
   },
 ];
@@ -44,16 +44,13 @@ export const Footer = () => {
               </span>
             </Link>
             <p className="mt-4 text-sm text-muted-foreground leading-relaxed max-w-[260px]">
-              Каталог, цены во всех магазинах, новости и тир-листы — в одном
-              хабе.
+              Каталог, цены во всех магазинах, новости и тир-листы — в одном хабе.
             </p>
           </div>
 
           {footerSections.map((section) => (
             <div key={section.title}>
-              <h3 className="text-sm font-semibold text-foreground mb-3.5">
-                {section.title}
-              </h3>
+              <h3 className="text-sm font-semibold text-foreground mb-3.5">{section.title}</h3>
               <ul className="flex flex-col gap-2.5">
                 {section.links.map((link) => (
                   <li key={`${section.title}-${link.label}`}>

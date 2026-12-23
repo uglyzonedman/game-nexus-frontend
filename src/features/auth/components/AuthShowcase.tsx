@@ -1,57 +1,57 @@
-"use client";
+'use client';
 
-import { Check } from "lucide-react";
-import Image from "next/image";
-import { useState } from "react";
-import { getGameCoverPalette } from "@/shared/lib/game-covers";
+import { Check } from 'lucide-react';
+import Image from 'next/image';
+import { useState } from 'react';
+import { getGameCoverPalette } from '@/shared/lib/game-covers';
 
 const SHOWCASE_GAMES = [
   {
-    title: "Clair Obscur: Expedition 33",
+    title: 'Clair Obscur: Expedition 33',
     image:
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1903340/library_600x900.jpg",
+      'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1903340/library_600x900.jpg',
   },
   {
-    title: "Hades II",
+    title: 'Hades II',
     image:
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145350/library_600x900.jpg",
+      'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145350/library_600x900.jpg',
   },
   {
-    title: "Hollow Knight: Silksong",
+    title: 'Hollow Knight: Silksong',
     image:
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1030300/library_600x900.jpg",
+      'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1030300/library_600x900.jpg',
   },
   {
-    title: "Cyberpunk 2077",
+    title: 'Cyberpunk 2077',
     image:
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/library_600x900.jpg",
+      'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/library_600x900.jpg',
   },
   {
-    title: "Elden Ring",
+    title: 'Elden Ring',
     image:
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/library_600x900.jpg",
+      'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/library_600x900.jpg',
   },
   {
-    title: "The Witcher 3: Wild Hunt",
+    title: 'The Witcher 3: Wild Hunt',
     image:
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/library_600x900.jpg",
+      'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/library_600x900.jpg',
   },
   {
-    title: "Balatro",
+    title: 'Balatro',
     image:
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2379780/library_600x900.jpg",
+      'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2379780/library_600x900.jpg',
   },
   {
-    title: "Stardew Valley",
+    title: 'Stardew Valley',
     image:
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/library_600x900.jpg",
+      'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/library_600x900.jpg',
   },
 ];
 
 const SHOWCASE_BENEFITS = [
-  "Импорт игр и часов из Steam",
-  "Цены в Steam, Epic и GOG и уведомления о скидках",
-  "Тир-листы, отзывы и статусы прохождения",
+  'Импорт игр и часов из Steam',
+  'Цены в Steam, Epic и GOG и уведомления о скидках',
+  'Тир-листы, отзывы и статусы прохождения',
 ];
 
 export function AuthShowcase() {
@@ -67,11 +67,7 @@ export function AuthShowcase() {
             <div
               key={game.title}
               className="relative aspect-[3/4] overflow-hidden rounded-[10px] bg-panel"
-              style={
-                failedImages[game.title]
-                  ? { backgroundColor: palette.main }
-                  : undefined
-              }
+              style={failedImages[game.title] ? { backgroundColor: palette.main } : undefined}
             >
               {!failedImages[game.title] && (
                 <Image
@@ -99,14 +95,8 @@ export function AuthShowcase() {
 
       <ul className="mt-3.5 space-y-2">
         {SHOWCASE_BENEFITS.map((item) => (
-          <li
-            key={item}
-            className="flex items-center gap-2 text-sm text-muted-foreground"
-          >
-            <Check
-              className="h-4 w-4 shrink-0 text-foreground"
-              strokeWidth={2}
-            />
+          <li key={item} className="flex items-center gap-2 text-sm text-muted-foreground">
+            <Check className="h-4 w-4 shrink-0 text-foreground" strokeWidth={2} />
             <span>{item}</span>
           </li>
         ))}

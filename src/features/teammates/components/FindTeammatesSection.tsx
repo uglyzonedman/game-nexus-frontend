@@ -1,20 +1,15 @@
-import { ArrowRight } from "lucide-react";
-import Link from "next/link";
-import { OnlineFriendsCard } from "@/features/teammates/components/OnlineFriendsCard";
-import { TeammateCard } from "@/features/teammates/components/TeammateCard";
-import {
-  mockOnlineFriends,
-  mockTeammates,
-} from "@/features/teammates/model/mockTeammates";
+import { ArrowRight } from 'lucide-react';
+import Link from 'next/link';
+import { OnlineFriendsCard } from '@/features/teammates/components/OnlineFriendsCard';
+import { TeammateCard } from '@/features/teammates/components/TeammateCard';
+import { mockOnlineFriends, mockTeammates } from '@/features/teammates/model/mockTeammates';
 
 export const FindTeammatesSection = () => {
   return (
     <section className="mt-8">
       <div className="flex items-end justify-between">
         <div>
-          <h2 className="font-bold text-[28px] text-foreground">
-            Найди тиммейта
-          </h2>
+          <h2 className="font-bold text-[28px] text-foreground">Найди тиммейта</h2>
           <p className="text-muted-foreground text-sm">
             Игроки, которые прямо сейчас ищут компанию
           </p>

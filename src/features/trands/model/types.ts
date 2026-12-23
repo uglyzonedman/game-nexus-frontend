@@ -1,11 +1,11 @@
 export type GenreKey =
-  | "rpg"
-  | "action"
-  | "adventure"
-  | "shooter"
-  | "strategy"
-  | "simulation"
-  | "sports";
+  | 'rpg'
+  | 'action'
+  | 'adventure'
+  | 'shooter'
+  | 'strategy'
+  | 'simulation'
+  | 'sports';
 
 export interface TrandGame {
   id: number;

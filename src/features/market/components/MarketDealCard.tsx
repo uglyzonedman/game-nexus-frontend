@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
-import { Clock, Star } from "lucide-react";
-import Image from "next/image";
-import { useState } from "react";
-import type { MarketDeal } from "@/features/market/model/types";
-import { GameCover } from "@/shared/ui/GameCover";
+import { Clock, Star } from 'lucide-react';
+import Image from 'next/image';
+import { useState } from 'react';
+import type { MarketDeal } from '@/features/market/model/types';
+import { GameCover } from '@/shared/ui/GameCover';
 
 interface MarketDealCardProps {
   deal: MarketDeal;
@@ -32,12 +32,8 @@ export function MarketDealCard({ deal }: MarketDealCardProps) {
             )}
           </div>
           <div className="min-w-0">
-            <div className="text-sm font-semibold text-foreground truncate">
-              {deal.game}
-            </div>
-            <div className="text-xs text-muted-foreground truncate">
-              {deal.category}
-            </div>
+            <div className="text-sm font-semibold text-foreground truncate">{deal.game}</div>
+            <div className="text-xs text-muted-foreground truncate">{deal.category}</div>
           </div>
         </div>
 
@@ -65,14 +61,11 @@ export function MarketDealCard({ deal }: MarketDealCardProps) {
             )}
           </div>
           <div className="min-w-0">
-            <div className="text-xs font-semibold text-foreground truncate">
-              {deal.seller.name}
-            </div>
+            <div className="text-xs font-semibold text-foreground truncate">{deal.seller.name}</div>
             <div className="flex items-center gap-1 text-[11px] text-muted-foreground">
               <Star className="w-3 h-3 text-rating fill-rating shrink-0" />
               <span className="truncate">
-                {deal.seller.rating} ·{" "}
-                {deal.seller.salesCount.toLocaleString("ru-RU")} продаж
+                {deal.seller.rating} · {deal.seller.salesCount.toLocaleString('ru-RU')} продаж
               </span>
             </div>
           </div>

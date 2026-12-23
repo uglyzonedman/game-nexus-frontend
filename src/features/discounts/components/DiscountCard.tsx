@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import Image from "next/image";
-import { useState } from "react";
-import type { DiscountGame } from "@/features/discounts/model/types";
-import { GameCover } from "@/shared/ui/GameCover";
+import Image from 'next/image';
+import { useState } from 'react';
+import type { DiscountGame } from '@/features/discounts/model/types';
+import { GameCover } from '@/shared/ui/GameCover';
 
 interface DiscountCardProps {
   game: DiscountGame;
@@ -34,19 +34,17 @@ export function DiscountCard({ game }: DiscountCardProps) {
 
       <div className="mt-3 flex items-center gap-2">
         <span className="text-[15px] font-bold text-price leading-none">
-          {game.priceWithSale.toLocaleString("ru-RU")} ₽
+          {game.priceWithSale.toLocaleString('ru-RU')} ₽
         </span>
         <span className="bg-success text-primary-foreground text-[11px] font-bold px-2 py-0.5 rounded-full leading-none">
           -{game.discount}%
         </span>
         <span className="text-xs text-muted-foreground line-through leading-none">
-          {game.price.toLocaleString("ru-RU")} ₽
+          {game.price.toLocaleString('ru-RU')} ₽
         </span>
       </div>
 
-      <div className="mt-1.5 text-[15px] font-semibold text-foreground truncate">
-        {game.name}
-      </div>
+      <div className="mt-1.5 text-[15px] font-semibold text-foreground truncate">{game.name}</div>
     </div>
   );
 }
