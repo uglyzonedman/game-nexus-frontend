@@ -1,22 +1,27 @@
-'use client';
+"use client";
 
-import { ThemeToggle } from '@/features/theme/components/ToggleTheme';
-import { Bell, LogIn, Moon, Search, Sun } from 'lucide-react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { ThemeToggle } from "@/features/theme/components/ToggleTheme";
+import { useMe } from "@/shared/hooks/useMe";
+import { Bell, LogIn, Moon, Search, Sun } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 
 const links = [
-  { key: '/', value: 'Каталог' },
-  { key: '/discounts', value: 'Скидки' },
-  { key: '/news', value: 'Новости' },
-  { key: '/tier-lists', value: 'Тир-листы' },
+  { key: "/", value: "Каталог" },
+  { key: "/discounts", value: "Скидки" },
+  { key: "/news", value: "Новости" },
+  { key: "/tier-lists", value: "Тир-листы" },
 ];
 
 export function Header() {
   const pathname = usePathname();
 
-  const user = null;
+  const { data: user } = useMe();
+
+  console.log(user);
+
+  const displayCharEmail = user?.email[0].toUpperCase();
 
   return (
     <header className="w-full h-[78px] bg-background border-b border-border">
@@ -34,14 +39,19 @@ export function Header() {
         <nav className="h-full">
           <ul className="flex items-center gap-7 h-full">
             {links.map((link) => {
-              const isActive = link.key === '/' ? pathname === '/' : pathname.startsWith(link.key);
+              const isActive =
+                link.key === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(link.key);
 
               return (
                 <li key={link.key} className="h-full flex items-center">
                   <Link
                     href={link.key}
                     className={`relative h-full flex items-center text-base font-medium whitespace-nowrap transition-colors ${
-                      isActive ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
+                      isActive
+                        ? "text-foreground"
+                        : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
                     {link.value}
@@ -75,7 +85,7 @@ export function Header() {
         <div className="flex items-center gap-3 shrink-0">
           <ThemeToggle />
 
-          <div>
+          <div className="flex items-center gap-3">
             {user != null ? (
               <>
                 <button
@@ -87,11 +97,17 @@ export function Header() {
                 </button>
                 <div className="flex items-center gap-3 pl-1">
                   <div className="bg-foreground text-background w-10 h-10 rounded-[10px] flex items-center justify-center shrink-0">
-                    <span className="font-display text-base font-bold leading-none">N</span>
+                    <span className="font-display text-base font-bold leading-none">
+                      {displayCharEmail}
+                    </span>
                   </div>
                   <div className="flex flex-col leading-tight">
-                    <span className="text-foreground text-sm font-semibold">void</span>
-                    <span className="text-xs text-muted-foreground">42 уровень</span>
+                    <span className="text-foreground text-sm font-semibold">
+                      void
+                    </span>
+                    <span className="text-xs text-muted-foreground">
+                      42 уровень
+                    </span>
                   </div>
                 </div>
               </>

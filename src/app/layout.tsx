@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Onest, Unbounded } from 'next/font/google';
 import './globals.css';
+import { QueryProviderClient } from '@/shared/providers/query-provider-client';
 import { ThemeProviderClient } from '@/shared/providers/theme-provider-client';
 
 const onest = Onest({
@@ -30,7 +31,9 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       className={`${onest.variable} ${unbounded.variable} h-full antialiased dark`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
-        <ThemeProviderClient>{children}</ThemeProviderClient>
+        <ThemeProviderClient>
+          <QueryProviderClient>{children}</QueryProviderClient>
+        </ThemeProviderClient>
       </body>
     </html>
   );

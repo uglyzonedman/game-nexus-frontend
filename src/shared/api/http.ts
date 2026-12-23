@@ -1,7 +1,11 @@
 // Базовый HTTP-клиент поверх нативного fetch.
 // Работает и в Server, и в Client Components; на сервере поддерживает кэш Next.js (next.tags, cache).
 
-export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8080';
+// Схема и домен должны совпадать с фронтом (порт может отличаться), иначе браузер не сохранит auth-куки
+export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'https://localhost:8080';
+
+const AUTH_PREFIX = '/api/auth/';
+const REFRESH_PATH = '/api/auth/refresh';
 
 const DEFAULT_TIMEOUT_MS = 15_000;
 
@@ -57,7 +61,7 @@ async function parseBody(response: Response): Promise<unknown> {
   return isJson ? JSON.parse(text) : text;
 }
 
-async function request<T>(method: string, path: string, options: RequestOptions = {}): Promise<T> {
+async function send(method: string, path: string, options: RequestOptions = {}): Promise<Response> {
   const { params, body, timeout = DEFAULT_TIMEOUT_MS, headers, signal, ...init } = options;
 
   const finalHeaders = new Headers(headers);
@@ -77,9 +81,8 @@ async function request<T>(method: string, path: string, options: RequestOptions 
     (s): s is AbortSignal => s != null,
   );
 
-  let response: Response;
   try {
-    response = await fetch(buildUrl(path, params), {
+    return await fetch(buildUrl(path, params), {
       // Куки (сессия, refresh-токен) уходят на API и с другого origin
       credentials: 'include',
       ...init,
@@ -94,6 +97,40 @@ async function request<T>(method: string, path: string, options: RequestOptions 
     }
     if (error instanceof DOMException && error.name === 'AbortError') throw error;
     throw new ApiError('Нет соединения с сервером', 0);
+  }
+}
+
+let refreshing: Promise<boolean> | null = null;
+
+/** Обновляет токены в куках. false — сессия закончилась, нужен новый вход */
+function refreshSession(): Promise<boolean> {
+  // Refresh-токен одноразовый: повторная отправка отзывает всю сессию.
+  // Поэтому в одной вкладке делим общий запрос, а между вкладками встаём в очередь через Web Locks.
+  if (!refreshing) {
+    refreshing = runRefresh().finally(() => {
+      refreshing = null;
+    });
+  }
+  return refreshing;
+}
+
+async function runRefresh(): Promise<boolean> {
+  const run = async () => (await send('POST', REFRESH_PATH)).ok;
+  return navigator.locks ? await navigator.locks.request('auth-refresh', run) : await run();
+}
+
+async function request<T>(method: string, path: string, options?: RequestOptions): Promise<T> {
+  let response = await send(method, path, options);
+
+  // Access-токен истёк: обновляем и повторяем запрос один раз.
+  // На сервере не обновляем: новые куки не дойдут до браузера.
+  if (
+    response.status === 401 &&
+    typeof window !== 'undefined' &&
+    !path.startsWith(AUTH_PREFIX) &&
+    (await refreshSession())
+  ) {
+    response = await send(method, path, options);
   }
 
   const data = await parseBody(response);

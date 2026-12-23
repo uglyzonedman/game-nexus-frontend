@@ -1,29 +1,30 @@
-'use client';
+"use client";
 
-import { ArrowLeft } from 'lucide-react';
-import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
-import { useEffect, useRef, useState, useTransition } from 'react';
-import { http } from '@/shared/api/http';
+import { ArrowLeft } from "lucide-react";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState, useTransition } from "react";
+import { http } from "@/shared/api/http";
 
 const CODE_LENGTH = 6;
 const RESEND_SECONDS = 42;
-const DEMO_CODE = '123456';
+const DEMO_CODE = "123456";
 
 function formatTimer(seconds: number) {
   const mins = Math.floor(seconds / 60);
   const secs = seconds % 60;
-  return `${mins}:${secs.toString().padStart(2, '0')}`;
+  return `${mins}:${secs.toString().padStart(2, "0")}`;
 }
 
 export function OtpForm() {
   const [digits, setDigits] = useState<string[]>(() =>
-    Array.from({ length: CODE_LENGTH }, () => ''),
+    Array.from({ length: CODE_LENGTH }, () => ""),
   );
   const [secondsLeft, setSecondsLeft] = useState(RESEND_SECONDS);
   const inputRefs = useRef<Array<HTMLInputElement | null>>([]);
   const [isPending, startTransition] = useTransition();
   const params = useSearchParams();
+  const { push } = useRouter();
 
   useEffect(() => {
     if (secondsLeft <= 0) return;
@@ -34,11 +35,11 @@ export function OtpForm() {
   }, [secondsLeft]);
 
   const handleChange = (index: number, rawValue: string) => {
-    const cleaned = rawValue.replace(/\D/g, '');
+    const cleaned = rawValue.replace(/\D/g, "");
     if (!cleaned) {
       setDigits((prev) => {
         const next = [...prev];
-        next[index] = '';
+        next[index] = "";
         return next;
       });
       return;
@@ -56,22 +57,28 @@ export function OtpForm() {
     }
   };
 
-  const handleKeyDown = (index: number, event: React.KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === 'Backspace' && !digits[index] && index > 0) {
+  const handleKeyDown = (
+    index: number,
+    event: React.KeyboardEvent<HTMLInputElement>,
+  ) => {
+    if (event.key === "Backspace" && !digits[index] && index > 0) {
       inputRefs.current[index - 1]?.focus();
-    } else if (event.key === 'ArrowLeft' && index > 0) {
+    } else if (event.key === "ArrowLeft" && index > 0) {
       inputRefs.current[index - 1]?.focus();
-    } else if (event.key === 'ArrowRight' && index < CODE_LENGTH - 1) {
+    } else if (event.key === "ArrowRight" && index < CODE_LENGTH - 1) {
       inputRefs.current[index + 1]?.focus();
     }
   };
 
   const handlePaste = (event: React.ClipboardEvent<HTMLInputElement>) => {
-    const pasted = event.clipboardData.getData('text').replace(/\D/g, '').slice(0, CODE_LENGTH);
+    const pasted = event.clipboardData
+      .getData("text")
+      .replace(/\D/g, "")
+      .slice(0, CODE_LENGTH);
     if (!pasted) return;
     event.preventDefault();
 
-    const next = Array.from({ length: CODE_LENGTH }, (_, i) => pasted[i] ?? '');
+    const next = Array.from({ length: CODE_LENGTH }, (_, i) => pasted[i] ?? "");
     setDigits(next);
 
     const focusIndex = Math.min(pasted.length, CODE_LENGTH - 1);
@@ -83,10 +90,11 @@ export function OtpForm() {
 
     startTransition(async () => {
       try {
-        await http.post('/api/auth/verify', {
-          email: params.get('email'),
-          code: digits.join(''),
+        await http.post("/api/auth/verify", {
+          email: params.get("email"),
+          code: digits.join(""),
         });
+        push("/");
       } catch (error) {
         console.log(error);
       }
@@ -110,8 +118,10 @@ export function OtpForm() {
           Введите код
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Отправили код на почту{' '}
-          <span className="font-semibold text-foreground">{params.get('email')}</span>
+          Отправили код на почту{" "}
+          <span className="font-semibold text-foreground">
+            {params.get("email")}
+          </span>
         </p>
       </div>
 
@@ -131,7 +141,7 @@ export function OtpForm() {
               }}
               type="text"
               inputMode="numeric"
-              autoComplete={index === 0 ? 'one-time-code' : 'off'}
+              autoComplete={index === 0 ? "one-time-code" : "off"}
               maxLength={1}
               value={digit}
               aria-label={`Цифра ${index + 1} из ${CODE_LENGTH}`}
