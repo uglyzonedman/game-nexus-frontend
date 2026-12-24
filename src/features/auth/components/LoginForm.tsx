@@ -1,9 +1,9 @@
 'use client';
 
-import { useState, useTransition } from 'react';
-import { ApiError, http } from '@/shared/api/http';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { Suspense, useState, useTransition } from 'react';
+import { API_URL, ApiError, http } from '@/shared/api/http';
 import { Input } from '@/shared/ui/Input';
-import { useRouter } from 'next/navigation';
 
 function getErrorMessage(error: unknown): string {
   if (!(error instanceof ApiError)) return 'Что-то пошло не так';
@@ -11,6 +11,22 @@ function getErrorMessage(error: unknown): string {
     return 'Код уже отправлен. Проверьте почту или попробуйте снова через минуту';
   }
   return error.message;
+}
+
+// Коды, с которыми API возвращает на /login после неудачного входа через Discord
+const DISCORD_ERRORS = new Map([
+  ['discord', 'Не удалось войти через Discord. Попробуйте ещё раз'],
+  ['discord_email', 'Подтвердите почту в Discord и попробуйте снова'],
+]);
+
+function DiscordError() {
+  const message = DISCORD_ERRORS.get(useSearchParams().get('error') ?? '');
+  if (!message) return null;
+  return (
+    <p role="alert" className="mt-3 text-sm text-red-500">
+      {message}
+    </p>
+  );
 }
 
 function SteamIcon({ className }: { className?: string }) {
@@ -87,14 +103,18 @@ export const LoginForm = () => {
           <span>Steam</span>
         </button>
 
-        <button
-          type="button"
-          className="inline-flex h-12 items-center justify-center gap-2.5 rounded-[12px] bg-[#5865f2] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#4752c4] cursor-pointer"
+        {/* Обычный переход, а не fetch: дальше браузер уходит на страницу Discord */}
+        <a
+          href={`${API_URL}/api/auth/oauth2/discord`}
+          className="inline-flex h-12 items-center justify-center gap-2.5 rounded-[12px] bg-[#5865f2] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#4752c4]"
         >
           <DiscordIcon className="h-5 w-5 shrink-0" />
           <span>Discord</span>
-        </button>
+        </a>
       </div>
+      <Suspense fallback={null}>
+        <DiscordError />
+      </Suspense>
 
       <div className="my-6 flex items-center gap-4">
         <span className="h-px flex-1 bg-border" />
