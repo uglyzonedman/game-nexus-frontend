@@ -7,14 +7,23 @@ import type { TrandGame } from '@/features/trands/model/types';
 import { GameCover } from '@/shared/ui/GameCover';
 
 interface TrandGameCardProps {
-  game: TrandGame;
+  game: {
+    coverUrl: string;
+    id: number;
+    name: string;
+    rating: number;
+    releaseDate: string;
+    slug: string;
+  };
 }
 
 export function TrandGameCard({ game }: TrandGameCardProps) {
   const [imageFailed, setImageFailed] = useState(false);
 
-  const isFree = game.price === 0;
-  const hasDiscount = game.priceWithSale != null && game.discount != null;
+  // const isFree = game.price === 0;
+  const isFree = 0;
+  const hasDiscount = false;
+  // const hasDiscount = game.priceWithSale != null && game.discount != null;
 
   return (
     <div className="group cursor-pointer min-w-0">
@@ -23,7 +32,7 @@ export function TrandGameCard({ game }: TrandGameCardProps) {
           <GameCover title={game.name} />
         ) : (
           <Image
-            src={game.image}
+            src={game.coverUrl}
             alt={game.name}
             fill
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 16vw"
@@ -38,19 +47,19 @@ export function TrandGameCard({ game }: TrandGameCardProps) {
           <span className="text-[15px] font-bold text-price leading-none">Бесплатно</span>
         ) : hasDiscount ? (
           <>
-            <span className="text-[15px] font-bold text-price leading-none">
-              {game.priceWithSale?.toLocaleString('ru-RU')} ₽
+            {/* <span className="text-[15px] font-bold text-price leading-none">
+              {game.priceWithSale?.toLocaleString("ru-RU")} ₽
             </span>
             <span className="bg-success text-primary-foreground text-[11px] font-bold px-1.5 py-0.5 rounded-full leading-none">
               -{game.discount}%
             </span>
             <span className="text-xs text-muted-foreground line-through leading-none">
-              {game.price.toLocaleString('ru-RU')} ₽
-            </span>
+              {game.price.toLocaleString("ru-RU")} ₽
+            </span> */}
           </>
         ) : (
           <span className="text-[15px] font-bold text-price leading-none">
-            {game.price.toLocaleString('ru-RU')} ₽
+            {/* {game.price.toLocaleString("ru-RU")} ₽ */}
           </span>
         )}
       </div>
@@ -62,7 +71,7 @@ export function TrandGameCard({ game }: TrandGameCardProps) {
           <Star className="w-3.5 h-3.5 text-rating fill-rating" />
           <span className="font-bold text-foreground">{game.rating.toFixed(1)}</span>
         </div>
-        <span className="text-muted-foreground truncate">{game.genres.join(' · ')}</span>
+        <span className="text-muted-foreground truncate">{/* {game.genres.join(" · ")} */}</span>
       </div>
     </div>
   );

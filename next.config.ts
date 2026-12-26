@@ -11,6 +11,11 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'shared.akamai.steamstatic.com',
       },
+      {
+        protocol: 'https',
+        hostname: 'images.igdb.com',
+        pathname: '/igdb/image/upload/**',
+      },
     ],
   },
   experimental: {
