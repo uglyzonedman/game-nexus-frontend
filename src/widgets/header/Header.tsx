@@ -8,7 +8,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const links = [
-  { key: "/", value: "Каталог" },
+  { key: "/catalog", value: "Каталог" },
   { key: "/discounts", value: "Скидки" },
   { key: "/news", value: "Новости" },
   { key: "/tier-lists", value: "Тир-листы" },

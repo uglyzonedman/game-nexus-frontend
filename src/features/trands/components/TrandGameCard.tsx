@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { Star } from 'lucide-react';
-import Image from 'next/image';
-import { useState } from 'react';
-import type { TrandGame } from '@/features/trands/model/types';
-import { GameCover } from '@/shared/ui/GameCover';
+import { Star } from "lucide-react";
+import Image from "next/image";
+import { useState } from "react";
+import type { TrandGame } from "@/features/trands/model/types";
+import { GameCover } from "@/shared/ui/GameCover";
 
 interface TrandGameCardProps {
   game: {
@@ -44,7 +44,9 @@ export function TrandGameCard({ game }: TrandGameCardProps) {
 
       <div className="mt-3 flex items-center gap-1.5 flex-wrap">
         {isFree ? (
-          <span className="text-[15px] font-bold text-price leading-none">Бесплатно</span>
+          <span className="text-[15px] font-bold text-price leading-none">
+            Бесплатно
+          </span>
         ) : hasDiscount ? (
           <>
             {/* <span className="text-[15px] font-bold text-price leading-none">
@@ -64,14 +66,20 @@ export function TrandGameCard({ game }: TrandGameCardProps) {
         )}
       </div>
 
-      <div className="mt-1.5 text-[14px] font-semibold text-foreground truncate">{game.name}</div>
+      <div className="mt-1.5 text-[14px] font-semibold text-foreground truncate">
+        {game.name}
+      </div>
 
       <div className="mt-1 flex items-center gap-1.5 text-xs min-w-0">
         <div className="flex items-center gap-1 shrink-0">
           <Star className="w-3.5 h-3.5 text-rating fill-rating" />
-          <span className="font-bold text-foreground">{game.rating.toFixed(1)}</span>
+          <span className="font-bold text-foreground">
+            {(game.rating / 10).toFixed(1)}
+          </span>
         </div>
-        <span className="text-muted-foreground truncate">{/* {game.genres.join(" · ")} */}</span>
+        <span className="text-muted-foreground truncate">
+          {/* {game.genres.join(" · ")} */}
+        </span>
       </div>
     </div>
   );
