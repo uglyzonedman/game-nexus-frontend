@@ -1,29 +1,12 @@
 'use client';
 
-import { useQuery } from '@tanstack/react-query';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
 import { TrandGameCard } from '@/features/trands/components/TrandGameCard';
 import { mockTrandGames } from '@/features/trands/model/mockGames';
 import type { GenreKey } from '@/features/trands/model/types';
-import { http } from '@/shared/api/http';
-
-interface GameResponse {
-  content: {
-    coverUrl: string;
-    id: number;
-    name: string;
-    rating: number;
-    releaseDate: string;
-    slug: string;
-  }[];
-  page: {
-    size: number;
-    number: number;
-    totalElements: number;
-  };
-}
+import { useGames } from '@/shared/hooks/useGames';
 
 const genres: { key: 'all' | GenreKey; value: string }[] = [
   { key: 'all', value: 'Все' },
@@ -44,10 +27,7 @@ export const TrandsAndPopularSection = () => {
       ? mockTrandGames
       : mockTrandGames.filter((game) => game.genreKeys.includes(currentGenre));
 
-  const { data: games } = useQuery({
-    queryKey: ['get-all-games'],
-    queryFn: () => http.get<GameResponse>('/api/games/get-all?popular=true&page=0&size=20'),
-  });
+  const { data: games } = useGames();
 
   console.log('games', games);
   return (
