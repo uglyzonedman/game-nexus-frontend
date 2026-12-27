@@ -35,6 +35,7 @@ export interface GameResponse {
     size: number;
     number: number;
     totalElements: number;
+    totalPages: number;
   };
 }
 
@@ -43,4 +44,18 @@ export type GamesParams = {
   popular?: boolean;
   page?: number;
   size?: number;
+  genres?: string;
+  platforms?: string;
 };
+
+export interface Genre {
+  id: number;
+  name: string;
+  slug: string;
+}
+
+export interface Platform {
+  id: number;
+  name: string;
+  slug: string;
+}
