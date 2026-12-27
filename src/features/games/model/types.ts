@@ -1,3 +1,5 @@
+import type { IgdbGameData } from '@/features/games/model/igdb';
+
 export type GenreKey =
   | 'rpg'
   | 'action'
@@ -58,4 +60,29 @@ export interface Platform {
   id: number;
   name: string;
   slug: string;
+}
+
+/** Полная карточка игры, ответ /api/games/slug/{slug} */
+export interface GameDetails {
+  id: number;
+  name: string;
+  slug: string;
+  summary: string | null;
+  /** 0–100 */
+  rating: number | null;
+  ratingCount: number | null;
+  /** Дата в ISO 8601 */
+  releaseDate: string | null;
+  coverUrl: string | null;
+  bannerUrl: string | null;
+  steamAppId: string | null;
+  /** Id в IsThereAnyDeal */
+  itadId: string | null;
+  genres: Genre[];
+  platforms: Platform[];
+  /** null, пока данные не загружены */
+  data: IgdbGameData | null;
+  /** Сырой ответ Steam; null, пока данные не загружены */
+  steamData: Record<string, unknown> | null;
+  steamUpdatedAt: string | null;
 }
