@@ -15,7 +15,7 @@ export const GameRatings = ({ game }: GameRatingsProps) => {
   const nexusScore = game.rating != null ? (game.rating / 10).toFixed(1) : null;
   const criticScore =
     game.data?.aggregated_rating != null ? Math.round(game.data.aggregated_rating) : null;
-  const steamPercent = game.rating != null ? `${Math.round(game.rating)}%` : '93%';
+  const steamPercent = game.rating != null ? `${Math.round(game.rating)}%` : null;
 
   return (
     <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -30,7 +30,7 @@ export const GameRatings = ({ game }: GameRatingsProps) => {
       </div>
 
       <div className="rounded-[14px] bg-surface p-4">
-        <div className="text-xs text-muted-foreground">Metacritic</div>
+        <div className="text-xs text-muted-foreground">Критики</div>
         <div className="mt-2">
           {criticScore != null ? (
             <span
@@ -46,15 +46,15 @@ export const GameRatings = ({ game }: GameRatingsProps) => {
         </div>
         <div className="mt-2 text-xs text-muted-foreground">
           {game.data?.aggregated_rating_count
-            ? `Критики · ${game.data.aggregated_rating_count}`
-            : 'Критики'}
+            ? `Оценок: ${game.data.aggregated_rating_count}`
+            : 'Нет оценок'}
         </div>
       </div>
 
       <div className="rounded-[14px] bg-surface p-4">
         <div className="text-xs text-muted-foreground">Steam · демо</div>
         <div className="mt-2 font-display text-2xl font-bold leading-none text-foreground">
-          {steamPercent}
+          {steamPercent ?? '—'}
         </div>
         <div className="mt-2 text-xs text-muted-foreground">демо-отзывы</div>
       </div>

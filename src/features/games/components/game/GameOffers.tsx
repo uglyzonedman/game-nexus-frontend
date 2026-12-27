@@ -63,7 +63,7 @@ export const GameOffers = ({ game }: GameOffersProps) => {
         исторический минимум {formatPrice(DEMO_LOWEST_PRICE)}
       </p>
 
-      {steamUrl ? (
+      {steamUrl && (
         <a
           href={steamUrl}
           target="_blank"
@@ -72,13 +72,6 @@ export const GameOffers = ({ game }: GameOffersProps) => {
         >
           Купить в Steam
         </a>
-      ) : (
-        <button
-          type="button"
-          className="mt-3.5 flex h-11 w-full cursor-pointer items-center justify-center rounded-[12px] bg-primary text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
-        >
-          Купить в Steam
-        </button>
       )}
     </aside>
   );
