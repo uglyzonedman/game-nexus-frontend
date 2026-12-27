@@ -1,7 +1,7 @@
 "use client";
 
 import { ThemeToggle } from "@/features/theme/components/ToggleTheme";
-import { useMe } from "@/shared/hooks/useMe";
+import { useMe } from "@/features/auth/hooks/useMe";
 import { Bell, LogIn, Moon, Search, Sun } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
