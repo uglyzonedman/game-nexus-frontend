@@ -5,6 +5,7 @@ import { GameActions } from '@/features/games/components/game/GameActions';
 import { GameBanner } from '@/features/games/components/game/GameBanner';
 import { GameInfo } from '@/features/games/components/game/GameInfo';
 import { GameOffers } from '@/features/games/components/game/GameOffers';
+import { GameOverview } from '@/features/games/components/game/GameOverview';
 import { GamePoster } from '@/features/games/components/game/GamePoster';
 import { GameRatings } from '@/features/games/components/game/GameRatings';
 import { type GameTab, GameTabs } from '@/features/games/components/game/GameTabs';
@@ -49,6 +50,8 @@ export const GameView = ({ slug }: GameViewProps) => {
       </div>
 
       <GameTabs value={activeTab} onChange={setActiveTab} />
+
+      {activeTab === 'overview' && <GameOverview game={game} />}
     </div>
   );
 };
