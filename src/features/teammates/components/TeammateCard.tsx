@@ -10,7 +10,7 @@ interface TeammateCardProps {
   teammate: TeammatePost;
 }
 
-export function TeammateCard({ teammate }: TeammateCardProps) {
+export const TeammateCard = ({ teammate }: TeammateCardProps) => {
   const [imageFailed, setImageFailed] = useState(false);
 
   return (
@@ -89,4 +89,4 @@ export function TeammateCard({ teammate }: TeammateCardProps) {
       </div>
     </article>
   );
-}
+};

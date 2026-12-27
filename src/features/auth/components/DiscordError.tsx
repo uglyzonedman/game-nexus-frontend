@@ -8,7 +8,7 @@ const DISCORD_ERRORS = new Map([
   ['discord_email', 'Подтвердите почту в Discord и попробуйте снова'],
 ]);
 
-export function DiscordError() {
+export const DiscordError = () => {
   const message = DISCORD_ERRORS.get(useSearchParams().get('error') ?? '');
   if (!message) return null;
   return (
@@ -16,4 +16,4 @@ export function DiscordError() {
       {message}
     </p>
   );
-}
+};

@@ -10,7 +10,7 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 const iconSlotClassName =
   'pointer-events-none absolute inset-y-0 flex items-center text-muted-foreground [&_a]:pointer-events-auto [&_button]:pointer-events-auto [&_svg]:size-4 [&_svg]:shrink-0';
 
-export function Input({ label, id, leftIcon, rightIcon, className = '', ...props }: InputProps) {
+export const Input = ({ label, id, leftIcon, rightIcon, className = '', ...props }: InputProps) => {
   return (
     <div>
       {label && (
@@ -31,4 +31,4 @@ export function Input({ label, id, leftIcon, rightIcon, className = '', ...props
       </div>
     </div>
   );
-}
+};

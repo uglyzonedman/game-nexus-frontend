@@ -9,7 +9,7 @@ interface DiscountCardProps {
   game: DiscountGame;
 }
 
-export function DiscountCard({ game }: DiscountCardProps) {
+export const DiscountCard = ({ game }: DiscountCardProps) => {
   const [imageFailed, setImageFailed] = useState(false);
 
   return (
@@ -47,4 +47,4 @@ export function DiscountCard({ game }: DiscountCardProps) {
       <div className="mt-1.5 text-[15px] font-semibold text-foreground truncate">{game.name}</div>
     </div>
   );
-}
+};

@@ -7,7 +7,7 @@ interface PlatformFilterProps {
   onReset: () => void;
 }
 
-export function PlatformFilter({ selected, onToggle, onReset }: PlatformFilterProps) {
+export const PlatformFilter = ({ selected, onToggle, onReset }: PlatformFilterProps) => {
   const { data: platforms, isLoading } = usePlatforms();
 
   return (
@@ -41,4 +41,4 @@ export function PlatformFilter({ selected, onToggle, onReset }: PlatformFilterPr
       </div>
     </FilterGroup>
   );
-}
+};

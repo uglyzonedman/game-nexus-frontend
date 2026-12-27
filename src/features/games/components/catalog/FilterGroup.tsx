@@ -7,7 +7,7 @@ interface FilterGroupProps {
   children: ReactNode;
 }
 
-export function FilterGroup({ title, canReset, onReset, children }: FilterGroupProps) {
+export const FilterGroup = ({ title, canReset, onReset, children }: FilterGroupProps) => {
   return (
     <div>
       <div className="mb-3 flex items-center justify-between">
@@ -26,4 +26,4 @@ export function FilterGroup({ title, canReset, onReset, children }: FilterGroupP
       {children}
     </div>
   );
-}
+};

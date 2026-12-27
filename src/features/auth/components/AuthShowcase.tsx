@@ -6,7 +6,7 @@ import { useState } from 'react';
 import { SHOWCASE_BENEFITS, SHOWCASE_GAMES } from '@/features/auth/model/showcase';
 import { getGameCoverPalette } from '@/shared/lib/game-covers';
 
-export function AuthShowcase() {
+export const AuthShowcase = () => {
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   return (
@@ -55,4 +55,4 @@ export function AuthShowcase() {
       </ul>
     </div>
   );
-}
+};

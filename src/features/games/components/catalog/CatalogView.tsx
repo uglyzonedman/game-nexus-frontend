@@ -11,7 +11,7 @@ import type { Sort, ViewMode } from '@/features/games/model/catalog';
 import { Pagination } from '@/shared/ui/Pagination';
 import { Switch } from '@/shared/ui/Switch';
 
-export function CatalogView() {
+export const CatalogView = () => {
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState<Sort>('popular');
   const [view, setView] = useState<ViewMode>('grid');
@@ -81,4 +81,4 @@ export function CatalogView() {
       </div>
     </>
   );
-}
+};
