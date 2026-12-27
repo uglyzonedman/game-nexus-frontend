@@ -27,7 +27,7 @@ export const LoginForm = () => {
     startTransition(async () => {
       try {
         await http.post('/api/auth/login', { email });
-        push('/otp?email=' + encodeURIComponent(email));
+        push(`/otp?email=${encodeURIComponent(email)}`);
       } catch (error) {
         setError(getErrorMessage(error));
       }

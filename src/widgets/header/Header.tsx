@@ -1,25 +1,22 @@
-"use client";
+'use client';
 
-import { ThemeToggle } from "@/features/theme/components/ToggleTheme";
-import { useMe } from "@/features/auth/hooks/useMe";
-import { Bell, LogIn, Moon, Search, Sun } from "lucide-react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { Bell, LogIn, Search } from 'lucide-react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useMe } from '@/features/auth/hooks/useMe';
+import { ThemeToggle } from '@/features/theme/components/ToggleTheme';
 
 const links = [
-  { key: "/catalog", value: "Каталог" },
-  { key: "/discounts", value: "Скидки" },
-  { key: "/news", value: "Новости" },
-  { key: "/tier-lists", value: "Тир-листы" },
+  { key: '/catalog', value: 'Каталог' },
+  { key: '/discounts', value: 'Скидки' },
+  { key: '/news', value: 'Новости' },
+  { key: '/tier-lists', value: 'Тир-листы' },
 ];
 
 export function Header() {
   const pathname = usePathname();
 
   const { data: user } = useMe();
-
-  console.log(user);
 
   const displayCharEmail = user?.email[0].toUpperCase();
 
@@ -39,19 +36,14 @@ export function Header() {
         <nav className="h-full">
           <ul className="flex items-center gap-7 h-full">
             {links.map((link) => {
-              const isActive =
-                link.key === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(link.key);
+              const isActive = link.key === '/' ? pathname === '/' : pathname.startsWith(link.key);
 
               return (
                 <li key={link.key} className="h-full flex items-center">
                   <Link
                     href={link.key}
                     className={`relative h-full flex items-center text-base font-medium whitespace-nowrap transition-colors ${
-                      isActive
-                        ? "text-foreground"
-                        : "text-muted-foreground hover:text-foreground"
+                      isActive ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
                     }`}
                   >
                     {link.value}
@@ -102,12 +94,8 @@ export function Header() {
                     </span>
                   </div>
                   <div className="flex flex-col leading-tight">
-                    <span className="text-foreground text-sm font-semibold">
-                      void
-                    </span>
-                    <span className="text-xs text-muted-foreground">
-                      42 уровень
-                    </span>
+                    <span className="text-foreground text-sm font-semibold">void</span>
+                    <span className="text-xs text-muted-foreground">42 уровень</span>
                   </div>
                 </div>
               </>
