@@ -26,11 +26,12 @@ src/
 ├── features/                 # Доменные (бизнес) фичи: auth, games, discounts, market, news…
 │   └── games/                # Игры: каталог, карточка, секция «Тренды и популярное»
 │       ├── api/              # Запросы к API (games.ts)
-│       ├── hooks/            # useGames, useGenres, usePlatforms, useCatalogFilters
+│       ├── hooks/            # useGames, useGenres, usePlatforms, useGame, useCatalogFilters
 │       ├── model/            # Типы, константы, моки
 │       └── components/
 │           ├── GameCard.tsx
-│           └── catalog/      # Части экрана каталога (CatalogView, фильтры, тулбар)
+│           ├── catalog/      # Части экрана каталога (CatalogView, фильтры, тулбар)
+│           └── game/         # Части страницы игры (GameView, баннер, рейтинги, цены)
 │
 └── shared/                   # Переиспользуемый код без привязки к бизнес-домену
     ├── api/                  # Базовый HTTP/fetch-клиент и общие хелперы запросов

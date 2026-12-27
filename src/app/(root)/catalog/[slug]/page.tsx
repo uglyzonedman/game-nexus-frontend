@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { GameView } from '@/features/games/components/GameView';
+import { GameView } from '@/features/games/components/game/GameView';
 
 const GamePage = ({ params }: PageProps<'/catalog/[slug]'>) => {
   return (
