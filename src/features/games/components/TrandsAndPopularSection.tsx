@@ -3,10 +3,10 @@
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
-import { TrandGameCard } from '@/features/trands/components/TrandGameCard';
-import { mockTrandGames } from '@/features/trands/model/mockGames';
-import type { GenreKey } from '@/features/trands/model/types';
-import { useGames } from '@/shared/hooks/useGames';
+import { GameCard } from '@/features/games/components/GameCard';
+import { useGames } from '@/features/games/hooks/useGames';
+import { mockTrandGames } from '@/features/games/model/mockGames';
+import type { GenreKey } from '@/features/games/model/types';
 
 const genres: { key: 'all' | GenreKey; value: string }[] = [
   { key: 'all', value: 'Все' },
@@ -65,7 +65,7 @@ export const TrandsAndPopularSection = () => {
 
       <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
         {games?.content.map((game) => (
-          <TrandGameCard key={game.id} game={game} />
+          <GameCard key={game.id} game={game} />
         ))}
       </div>
     </section>

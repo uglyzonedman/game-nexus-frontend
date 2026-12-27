@@ -1,4 +1,4 @@
-import type { TrandGame } from '@/features/trands/model/types';
+import type { TrandGame } from '@/features/games/model/types';
 
 export const mockTrandGames: TrandGame[] = [
   {
