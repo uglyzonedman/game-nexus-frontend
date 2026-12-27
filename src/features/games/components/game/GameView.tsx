@@ -1,11 +1,13 @@
 'use client';
 
+import { useState } from 'react';
 import { GameActions } from '@/features/games/components/game/GameActions';
 import { GameBanner } from '@/features/games/components/game/GameBanner';
 import { GameInfo } from '@/features/games/components/game/GameInfo';
 import { GameOffers } from '@/features/games/components/game/GameOffers';
 import { GamePoster } from '@/features/games/components/game/GamePoster';
 import { GameRatings } from '@/features/games/components/game/GameRatings';
+import { type GameTab, GameTabs } from '@/features/games/components/game/GameTabs';
 import { GameViewSkeleton } from '@/features/games/components/game/GameViewSkeleton';
 import { useGame } from '@/features/games/hooks/useGame';
 
@@ -15,6 +17,7 @@ interface GameViewProps {
 
 export const GameView = ({ slug }: GameViewProps) => {
   const { data: game, isLoading, isError } = useGame(slug);
+  const [activeTab, setActiveTab] = useState<GameTab>('overview');
 
   if (isLoading) return <GameViewSkeleton />;
 
@@ -44,6 +47,8 @@ export const GameView = ({ slug }: GameViewProps) => {
 
         <GameOffers game={game} />
       </div>
+
+      <GameTabs value={activeTab} onChange={setActiveTab} />
     </div>
   );
 };
