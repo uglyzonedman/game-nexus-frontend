@@ -25,7 +25,7 @@ export function Header() {
 
   return (
     <header className="w-full h-[78px] bg-background border-b border-border">
-      <div className="max-w-[1440px] mx-auto w-full h-full px-4 sm:px-6 flex items-center justify-between gap-6">
+      <div className="max-w-[1440px] mx-auto w-full h-full   flex items-center justify-between gap-6">
         <Link href="/" className="inline-flex items-center gap-3">
           <span
             aria-hidden="true"
