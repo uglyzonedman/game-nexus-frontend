@@ -74,3 +74,10 @@ export interface IgdbGameData {
   /** Unix-время в секундах */
   first_release_date?: number;
 }
+
+export const igdbImageUrl = (
+  imageId: string,
+  size: 't_screenshot_big' | 't_1080p' = 't_screenshot_big',
+): string => {
+  return `https://images.igdb.com/igdb/image/upload/${size}/${imageId}.jpg`;
+};
