@@ -1,7 +1,7 @@
 "use client";
 
-import { TrandGameCard } from "@/features/trands/components/TrandGameCard";
-import { useGames } from "@/shared/hooks/useGames";
+import { GameCard } from "@/features/games/components/GameCard";
+import { useGames } from "@/features/games/hooks/useGames";
 import { Input } from "@/shared/ui/Input";
 import { Select } from "@/shared/ui/Select";
 import { LayoutGrid, Menu, Search, X } from "lucide-react";
@@ -104,7 +104,7 @@ const GamesPage = () => {
 
         <div className="grid min-w-0 flex-1 grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5">
           {games?.content.map((game) => (
-            <TrandGameCard key={game.id} game={game} />
+            <GameCard key={game.id} game={game} />
           ))}
 
           {/* <div>{games?.page.}</div> */}

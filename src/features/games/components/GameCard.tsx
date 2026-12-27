@@ -1,23 +1,16 @@
-"use client";
+'use client';
 
-import { Star } from "lucide-react";
-import Image from "next/image";
-import { useState } from "react";
-import type { TrandGame } from "@/features/trands/model/types";
-import { GameCover } from "@/shared/ui/GameCover";
+import { Star } from 'lucide-react';
+import Image from 'next/image';
+import { useState } from 'react';
+import type { Game } from '@/features/games/model/types';
+import { GameCover } from '@/shared/ui/GameCover';
 
-interface TrandGameCardProps {
-  game: {
-    coverUrl: string;
-    id: number;
-    name: string;
-    rating: number;
-    releaseDate: string;
-    slug: string;
-  };
+interface GameCardProps {
+  game: Game;
 }
 
-export function TrandGameCard({ game }: TrandGameCardProps) {
+export function GameCard({ game }: GameCardProps) {
   const [imageFailed, setImageFailed] = useState(false);
 
   // const isFree = game.price === 0;
@@ -44,9 +37,7 @@ export function TrandGameCard({ game }: TrandGameCardProps) {
 
       <div className="mt-3 flex items-center gap-1.5 flex-wrap">
         {isFree ? (
-          <span className="text-[15px] font-bold text-price leading-none">
-            Бесплатно
-          </span>
+          <span className="text-[15px] font-bold text-price leading-none">Бесплатно</span>
         ) : hasDiscount ? (
           <>
             {/* <span className="text-[15px] font-bold text-price leading-none">
@@ -66,20 +57,14 @@ export function TrandGameCard({ game }: TrandGameCardProps) {
         )}
       </div>
 
-      <div className="mt-1.5 text-[14px] font-semibold text-foreground truncate">
-        {game.name}
-      </div>
+      <div className="mt-1.5 text-[14px] font-semibold text-foreground truncate">{game.name}</div>
 
       <div className="mt-1 flex items-center gap-1.5 text-xs min-w-0">
         <div className="flex items-center gap-1 shrink-0">
           <Star className="w-3.5 h-3.5 text-rating fill-rating" />
-          <span className="font-bold text-foreground">
-            {(game.rating / 10).toFixed(1)}
-          </span>
+          <span className="font-bold text-foreground">{(game.rating / 10).toFixed(1)}</span>
         </div>
-        <span className="text-muted-foreground truncate">
-          {/* {game.genres.join(" · ")} */}
-        </span>
+        <span className="text-muted-foreground truncate">{/* {game.genres.join(" · ")} */}</span>
       </div>
     </div>
   );
