@@ -5,7 +5,7 @@ import { useTheme } from 'next-themes';
 import { useEffect, useState } from 'react';
 
 export function ThemeToggle() {
-  const { theme, setTheme, resolvedTheme } = useTheme();
+  const { setTheme, resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -21,7 +21,7 @@ export function ThemeToggle() {
       aria-label={resolvedTheme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему'}
       className="bg-surface hover:bg-surface-hover transition-colors p-2.5 border border-border rounded-[10px] cursor-pointer"
     >
-      {resolvedTheme == 'dark' ? (
+      {resolvedTheme === 'dark' ? (
         <Sun className="w-4 h-4 text-foreground" />
       ) : (
         <Moon className="w-4 h-4 text-foreground" />

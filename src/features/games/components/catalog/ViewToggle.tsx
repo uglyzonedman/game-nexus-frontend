@@ -13,8 +13,7 @@ interface ViewToggleProps {
 
 export function ViewToggle({ value, onChange }: ViewToggleProps) {
   return (
-    <div
-      role="group"
+    <fieldset
       aria-label="Вид каталога"
       className="ml-auto flex items-center gap-1 rounded-[12px] bg-surface p-1"
     >
@@ -34,6 +33,6 @@ export function ViewToggle({ value, onChange }: ViewToggleProps) {
           <Icon className="size-4" aria-hidden="true" />
         </button>
       ))}
-    </div>
+    </fieldset>
   );
 }

@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { GameCard } from '@/features/games/components/GameCard';
 import { useGames } from '@/features/games/hooks/useGames';
-import { mockTrandGames } from '@/features/games/model/mockGames';
 import type { GenreKey } from '@/features/games/model/types';
 
 const genres: { key: 'all' | GenreKey; value: string }[] = [
@@ -22,14 +21,8 @@ const genres: { key: 'all' | GenreKey; value: string }[] = [
 export const TrandsAndPopularSection = () => {
   const [currentGenre, setCurrentGenre] = useState<'all' | GenreKey>('all');
 
-  const filteredGames =
-    currentGenre === 'all'
-      ? mockTrandGames
-      : mockTrandGames.filter((game) => game.genreKeys.includes(currentGenre));
-
   const { data: games } = useGames();
 
-  console.log('games', games);
   return (
     <section className="mt-8">
       <div className="flex items-end justify-between">
