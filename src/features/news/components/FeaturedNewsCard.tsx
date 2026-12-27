@@ -10,7 +10,7 @@ interface FeaturedNewsCardProps {
   variant?: 'featured' | 'compact';
 }
 
-export function FeaturedNewsCard({ article, variant = 'featured' }: FeaturedNewsCardProps) {
+export const FeaturedNewsCard = ({ article, variant = 'featured' }: FeaturedNewsCardProps) => {
   const [imageFailed, setImageFailed] = useState(false);
   const isCompact = variant === 'compact';
 
@@ -76,4 +76,4 @@ export function FeaturedNewsCard({ article, variant = 'featured' }: FeaturedNews
       </div>
     </article>
   );
-}
+};

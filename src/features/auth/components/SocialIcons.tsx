@@ -1,4 +1,4 @@
-export function SteamIcon({ className }: { className?: string }) {
+export const SteamIcon = ({ className }: { className?: string }) => {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -15,9 +15,9 @@ export function SteamIcon({ className }: { className?: string }) {
       <path d="M13 10.5 8 15.5" />
     </svg>
   );
-}
+};
 
-export function DiscordIcon({ className }: { className?: string }) {
+export const DiscordIcon = ({ className }: { className?: string }) => {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -34,4 +34,4 @@ export function DiscordIcon({ className }: { className?: string }) {
       <circle cx="14.25" cy="12.5" r="0.75" fill="currentColor" stroke="none" />
     </svg>
   );
-}
+};

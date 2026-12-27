@@ -15,7 +15,7 @@ function formatTimer(seconds: number) {
   return `${mins}:${secs.toString().padStart(2, '0')}`;
 }
 
-export function OtpForm() {
+export const OtpForm = () => {
   const [digits, setDigits] = useState<string[]>(() =>
     Array.from({ length: CODE_LENGTH }, () => ''),
   );
@@ -177,4 +177,4 @@ export function OtpForm() {
       </div>
     </div>
   );
-}
+};

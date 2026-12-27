@@ -10,7 +10,7 @@ interface MarketDealCardProps {
   deal: MarketDeal;
 }
 
-export function MarketDealCard({ deal }: MarketDealCardProps) {
+export const MarketDealCard = ({ deal }: MarketDealCardProps) => {
   const [imageFailed, setImageFailed] = useState(false);
 
   return (
@@ -83,4 +83,4 @@ export function MarketDealCard({ deal }: MarketDealCardProps) {
       </div>
     </article>
   );
-}
+};

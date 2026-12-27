@@ -13,14 +13,14 @@ interface CatalogToolbarProps {
   onViewChange: (view: ViewMode) => void;
 }
 
-export function CatalogToolbar({
+export const CatalogToolbar = ({
   query,
   onQueryChange,
   sort,
   onSortChange,
   view,
   onViewChange,
-}: CatalogToolbarProps) {
+}: CatalogToolbarProps) => {
   return (
     <div className="mt-6 flex flex-wrap items-center gap-3">
       <div className="w-full sm:w-72">
@@ -55,4 +55,4 @@ export function CatalogToolbar({
       <ViewToggle value={view} onChange={onViewChange} />
     </div>
   );
-}
+};

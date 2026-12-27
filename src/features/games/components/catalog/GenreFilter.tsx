@@ -8,7 +8,7 @@ interface GenreFilterProps {
   onReset: () => void;
 }
 
-export function GenreFilter({ selected, onToggle, onReset }: GenreFilterProps) {
+export const GenreFilter = ({ selected, onToggle, onReset }: GenreFilterProps) => {
   const { data: genres, isLoading } = useGenres();
 
   return (
@@ -52,4 +52,4 @@ export function GenreFilter({ selected, onToggle, onReset }: GenreFilterProps) {
       </div>
     </FilterGroup>
   );
-}
+};

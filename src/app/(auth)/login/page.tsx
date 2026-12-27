@@ -1,7 +1,7 @@
 import { AuthShowcase } from '@/features/auth/components/AuthShowcase';
 import { LoginForm } from '@/features/auth/components/LoginForm';
 
-export default function LoginPage() {
+const LoginPage = () => {
   return (
     <main className="flex min-h-screen w-full items-center justify-center bg-background p-4 sm:p-6">
       <div className="grid w-full max-w-[960px] grid-cols-1 overflow-hidden rounded-[24px] border border-border bg-surface lg:grid-cols-2 p-3">
@@ -15,4 +15,6 @@ export default function LoginPage() {
       </div>
     </main>
   );
-}
+};
+
+export default LoginPage;

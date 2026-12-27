@@ -5,7 +5,7 @@ interface GameCoverProps {
   className?: string;
 }
 
-export function GameCover({ title, className = '' }: GameCoverProps) {
+export const GameCover = ({ title, className = '' }: GameCoverProps) => {
   const palette = getGameCoverPalette(title);
 
   return (
@@ -29,4 +29,4 @@ export function GameCover({ title, className = '' }: GameCoverProps) {
       </div>
     </div>
   );
-}
+};

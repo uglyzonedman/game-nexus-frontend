@@ -13,7 +13,7 @@ const links = [
   { key: '/tier-lists', value: 'Тир-листы' },
 ];
 
-export function Header() {
+export const Header = () => {
   const pathname = usePathname();
 
   const { data: user } = useMe();
@@ -113,4 +113,4 @@ export function Header() {
       </div>
     </header>
   );
-}
+};

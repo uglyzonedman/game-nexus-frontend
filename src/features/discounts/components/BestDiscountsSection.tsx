@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { DiscountCard } from '@/features/discounts/components/DiscountCard';
 import { bestDiscounts } from '@/features/discounts/model/mockDiscounts';
 
-export function BestDiscountsSection() {
+export const BestDiscountsSection = () => {
   return (
     <section className="mt-8">
       <div className="flex items-end justify-between">
@@ -26,4 +26,4 @@ export function BestDiscountsSection() {
       </div>
     </section>
   );
-}
+};

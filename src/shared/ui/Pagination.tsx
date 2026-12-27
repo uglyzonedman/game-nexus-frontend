@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface PaginationProps {
   /** Текущая страница (0-indexed) */
@@ -10,7 +10,7 @@ interface PaginationProps {
   className?: string;
 }
 
-type PageItem = number | "ellipsis-start" | "ellipsis-end";
+type PageItem = number | 'ellipsis-start' | 'ellipsis-end';
 
 function getPageItems(current: number, total: number): PageItem[] {
   if (total <= 7) {
@@ -21,36 +21,28 @@ function getPageItems(current: number, total: number): PageItem[] {
   const start = Math.max(1, current - 1);
   const end = Math.min(total - 2, current + 1);
 
-  if (start > 1) items.push("ellipsis-start");
+  if (start > 1) items.push('ellipsis-start');
 
   for (let index = start; index <= end; index++) {
     items.push(index);
   }
 
-  if (end < total - 2) items.push("ellipsis-end");
+  if (end < total - 2) items.push('ellipsis-end');
 
   items.push(total - 1);
   return items;
 }
 
 const navButtonClass =
-  "flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-[10px] text-foreground transition-colors hover:bg-surface-hover disabled:pointer-events-none disabled:opacity-40";
+  'flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-[10px] text-foreground transition-colors hover:bg-surface-hover disabled:pointer-events-none disabled:opacity-40';
 
-export function Pagination({
-  page,
-  totalPages,
-  onChange,
-  className = "",
-}: PaginationProps) {
+export const Pagination = ({ page, totalPages, onChange, className = '' }: PaginationProps) => {
   if (totalPages <= 1) return null;
 
   const items = getPageItems(page, totalPages);
 
   return (
-    <nav
-      aria-label="Пагинация"
-      className={`flex items-center justify-center ${className}`}
-    >
+    <nav aria-label="Пагинация" className={`flex items-center justify-center ${className}`}>
       <div className="inline-flex flex-wrap items-center justify-center gap-1 rounded-[12px] border border-border bg-surface p-1">
         <button
           type="button"
@@ -63,7 +55,7 @@ export function Pagination({
         </button>
 
         {items.map((item) => {
-          if (typeof item !== "number") {
+          if (typeof item !== 'number') {
             return (
               <span
                 key={item}
@@ -82,12 +74,12 @@ export function Pagination({
               key={item}
               type="button"
               aria-label={`Страница ${item + 1}`}
-              aria-current={isActive ? "page" : undefined}
+              aria-current={isActive ? 'page' : undefined}
               onClick={() => onChange(item)}
               className={`flex h-10 min-w-10 cursor-pointer items-center justify-center rounded-[10px] px-2.5 text-sm font-semibold tabular-nums transition-colors ${
                 isActive
-                  ? "bg-primary text-primary-foreground"
-                  : "text-foreground hover:bg-surface-hover"
+                  ? 'bg-primary text-primary-foreground'
+                  : 'text-foreground hover:bg-surface-hover'
               }`}
             >
               {item + 1}
@@ -107,4 +99,4 @@ export function Pagination({
       </div>
     </nav>
   );
-}
+};

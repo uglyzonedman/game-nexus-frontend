@@ -24,7 +24,7 @@ interface SelectProps<T extends string> {
 
 const TYPEAHEAD_RESET_MS = 500;
 
-export function Select<T extends string>({
+export const Select = <T extends string>({
   options,
   value,
   onChange,
@@ -35,7 +35,7 @@ export function Select<T extends string>({
   disabled = false,
   className = '',
   'aria-label': ariaLabel,
-}: SelectProps<T>) {
+}: SelectProps<T>) => {
   const generatedId = useId();
   const triggerId = id ?? generatedId;
   const listId = `${triggerId}-list`;
@@ -209,4 +209,4 @@ export function Select<T extends string>({
       {name && <input type="hidden" name={name} value={value ?? ''} disabled={disabled} />}
     </div>
   );
-}
+};

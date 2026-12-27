@@ -5,7 +5,7 @@ import { TopMarketDealsSection } from '@/features/market/components/TopMarketDea
 import { LastNewsSection } from '@/features/news/components/LastNewsSection';
 import { FindTeammatesSection } from '@/features/teammates/components/FindTeammatesSection';
 
-export default function Home() {
+const Home = () => {
   return (
     <div className="max-w-[1440px] mx-auto w-full px-4 sm:px-6 py-6">
       <HomeHero />
@@ -17,4 +17,6 @@ export default function Home() {
       <LastNewsSection />
     </div>
   );
-}
+};
+
+export default Home;

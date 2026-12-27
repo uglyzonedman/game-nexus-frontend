@@ -11,7 +11,7 @@ interface ViewToggleProps {
   onChange: (value: ViewMode) => void;
 }
 
-export function ViewToggle({ value, onChange }: ViewToggleProps) {
+export const ViewToggle = ({ value, onChange }: ViewToggleProps) => {
   return (
     <fieldset
       aria-label="Вид каталога"
@@ -35,4 +35,4 @@ export function ViewToggle({ value, onChange }: ViewToggleProps) {
       ))}
     </fieldset>
   );
-}
+};

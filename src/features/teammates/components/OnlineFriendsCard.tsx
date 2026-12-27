@@ -5,7 +5,7 @@ interface OnlineFriendsCardProps {
   friends: OnlineFriend[];
 }
 
-export function OnlineFriendsCard({ friends }: OnlineFriendsCardProps) {
+export const OnlineFriendsCard = ({ friends }: OnlineFriendsCardProps) => {
   return (
     <aside className="bg-surface border border-border rounded-[16px] p-4 flex flex-col min-w-0">
       <div className="flex items-center justify-between gap-2">
@@ -57,4 +57,4 @@ export function OnlineFriendsCard({ friends }: OnlineFriendsCardProps) {
       </Link>
     </aside>
   );
-}
+};

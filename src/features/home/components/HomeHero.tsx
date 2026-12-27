@@ -13,7 +13,7 @@ function formatOnline(online: number) {
   return String(online);
 }
 
-export function HomeHero() {
+export const HomeHero = () => {
   const [slideIndex, setSlideIndex] = useState(0);
   const [failedImages, setFailedImages] = useState<Record<number, boolean>>({});
   const current = mockHeroGames[slideIndex];
@@ -165,4 +165,4 @@ export function HomeHero() {
       </div>
     </div>
   );
-}
+};

@@ -4,7 +4,7 @@ interface SwitchProps {
   'aria-label': string;
 }
 
-export function Switch({ checked, onChange, 'aria-label': ariaLabel }: SwitchProps) {
+export const Switch = ({ checked, onChange, 'aria-label': ariaLabel }: SwitchProps) => {
   return (
     <button
       type="button"
@@ -23,4 +23,4 @@ export function Switch({ checked, onChange, 'aria-label': ariaLabel }: SwitchPro
       />
     </button>
   );
-}
+};

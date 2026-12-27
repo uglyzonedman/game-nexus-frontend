@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   description: 'Игровой каталог, скидки, новости и тир-листы',
 };
 
-export default function RootLayout({ children }: LayoutProps<'/'>) {
+const RootLayout = ({ children }: LayoutProps<'/'>) => {
   return (
     <html
       lang="ru"
@@ -37,4 +37,6 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       </body>
     </html>
   );
-}
+};
+
+export default RootLayout;
