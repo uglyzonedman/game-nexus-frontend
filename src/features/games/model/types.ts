@@ -22,13 +22,32 @@ export interface TrandGame {
   image: string;
 }
 
+/** Лучшее предложение магазина по данным CheapShark */
+export interface BestPrice {
+  storeId: number;
+  storeName: string;
+  /** Название в магазине, может отличаться от Game.name */
+  title: string;
+  /** Цена в USD с учётом скидки */
+  salePrice: number;
+  /** Цена в USD без скидки */
+  normalPrice: number;
+  /** Ссылка на предложение */
+  url: string;
+  /** Дата в ISO 8601 */
+  updatedAt: string;
+}
+
 export interface Game {
   coverUrl: string;
   id: number;
   name: string;
   rating: number;
+  ratingCount: number;
   releaseDate: string;
   slug: string;
+  /** null, если предложений не нашлось */
+  bestPrice: BestPrice | null;
 }
 
 export interface GameResponse {
